@@ -1,5 +1,7 @@
 # formula-mass
 
+[![CI](https://github.com/matthewdoll/formula-mass/actions/workflows/ci.yml/badge.svg)](https://github.com/matthewdoll/formula-mass/actions/workflows/ci.yml)
+
 Calculates the average molecular weight, monoisotopic mass and percentage
 composition by element of a chemical formula, from the command line.
 
