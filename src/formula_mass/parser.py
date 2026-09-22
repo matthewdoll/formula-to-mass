@@ -107,7 +107,7 @@ class _Parser:
         expected = MATCHING_BRACKET[opening.text]
         token = self.peek()
         if token is None:
-            raise UnbalancedBracketError(f"{opening.text!r} is never closed; opened", opening.position)
+            raise UnbalancedBracketError(f"no closing bracket for {opening.text!r}", opening.position)
         if token.kind is TokenKind.CLOSE and token.text != expected:
             raise UnbalancedBracketError(
                 f"{opening.text!r} opened at position {opening.position} is closed by {token.text!r}",
