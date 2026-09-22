@@ -1,0 +1,25 @@
+[project]
+name = "formula-mass"
+version = "0.1.0"
+description = "Molecular mass and percentage composition from a chemical formula"
+readme = "README.md"
+authors = [
+    { name = "Matthew Doll", email = "236926566+matthewdoll@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+formula-mass = "formula_mass:main"
+
+[build-system]
+requires = ["uv_build>=0.10.0,<0.11.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
