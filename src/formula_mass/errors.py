@@ -24,3 +24,15 @@ class InvalidCharacterError(FormulaError):
 
 class UnknownElementError(FormulaError):
     """Raised when a symbol does not name any of the 118 elements."""
+
+
+class ParseError(FormulaError):
+    """Raised when the tokens do not form a valid formula."""
+
+    def __init__(self, message: str, position: int) -> None:
+        self.position = position
+        super().__init__(f"{message} at position {position}")
+
+
+class UnbalancedBracketError(ParseError):
+    """Raised when a bracket is never closed, never opened, or closed by the wrong kind."""
