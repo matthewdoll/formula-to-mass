@@ -129,6 +129,47 @@ others, and the exit status is 1 if any failed.
 
 Run the tests with `uv run pytest`.
 
+## Use as a library
+
+The package can be installed into another project and called from Python, with
+no server or API in between. From another uv project:
+
+```
+uv add git+https://github.com/matthewdoll/formula-mass
+```
+
+or, while working on both projects side by side, from a local checkout:
+
+```
+uv add --editable ../formula-mass
+```
+
+`parse()` turns a formula into atom counts and `calculate()` turns the counts
+into the figures the command line prints:
+
+```python
+>>> from formula_mass import FormulaError, calculate, parse
+>>> composition = parse("[13C]6H12O6")
+>>> composition
+{'[13C]': 6, 'H': 12, 'O': 6}
+>>> result = calculate(composition)
+>>> round(result.average_molecular_weight, 3), round(result.monoisotopic_mass, 4)
+(186.11, 186.0835)
+>>> [(share.symbol, round(share.percentage, 2)) for share in result.percentage_composition]
+[('[13C]', 41.92), ('H', 6.5), ('O', 51.58)]
+```
+
+Values are unrounded floats; rounding is left to the caller. Every invalid
+formula raises a subclass of `FormulaError`, which is a `ValueError`, and its
+message is the one the command line prints:
+
+```python
+>>> parse("Ca3(PO4")
+Traceback (most recent call last):
+  ...
+formula_mass.errors.UnbalancedBracketError: no closing bracket for '(' at position 3
+```
+
 ## Data sources
 
 All 118 elements are covered, and every nuclide AME2026 lists for them can be
