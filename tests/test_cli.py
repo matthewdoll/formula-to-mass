@@ -17,6 +17,19 @@ def test_report_matches_the_documented_layout(capsys: pytest.CaptureFixture[str]
     )
 
 
+def test_labelled_atoms_are_their_own_rows(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["[13C]6H12O6"]) == 0
+    assert capsys.readouterr().out == (
+        "[13C]6H12O6\n"
+        "  Average molecular weight   186.110 g/mol\n"
+        "  Monoisotopic mass          186.0835 Da\n"
+        "  Composition\n"
+        "    [13C]    41.92 %\n"
+        "    H         6.50 %\n"
+        "    O        51.58 %\n"
+    )
+
+
 def test_formula_is_echoed_as_written(capsys: pytest.CaptureFixture[str]) -> None:
     main(["K4[Fe(CN)6]"])
     assert capsys.readouterr().out.splitlines()[0] == "K4[Fe(CN)6]"
@@ -54,6 +67,7 @@ def test_no_note_for_ordinary_formulae(capsys: pytest.CaptureFixture[str]) -> No
         ("H2O)", "no opening bracket for ')' at position 3"),
         ("", "no formula given"),
         ("()", "expected an element or bracket but found ')' at position 1"),
+        ("[300C]", "carbon has no isotope with mass number 300"),
     ],
 )
 def test_invalid_input_is_a_message_on_stderr(

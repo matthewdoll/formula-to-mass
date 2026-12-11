@@ -26,6 +26,10 @@ class UnknownElementError(FormulaError):
     """Raised when a symbol does not name any of the 118 elements."""
 
 
+class UnknownIsotopeError(FormulaError):
+    """Raised when a label names a real element but a nuclide AME2026 does not list."""
+
+
 class ParseError(FormulaError):
     """Raised when the tokens do not form a valid formula."""
 

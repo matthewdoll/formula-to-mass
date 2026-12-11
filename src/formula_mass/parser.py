@@ -4,7 +4,13 @@ The grammar, with the tokeniser's token kinds in capitals:
 
     formula := part ( DOT part )*
     part    := NUMBER? item+
-    item    := ( ELEMENT | OPEN item+ CLOSE ) NUMBER?
+    item    := ( ELEMENT | label | OPEN item+ CLOSE ) NUMBER?
+    label   := OPEN NUMBER ELEMENT CLOSE
+
+A label names one isotope, as in [13C]. A NUMBER can never start an item,
+so an OPEN followed by a NUMBER is unambiguously a label, and one token of
+lookahead past the OPEN is enough to choose. The ELEMENTs D and T are not
+elements but the IUPAC symbols for the labels [2H] and [3H].
 
 Each rule is one method of _Parser. A method is entered with the cursor on
 the first token of its rule and leaves it just past the last token it
@@ -17,16 +23,19 @@ from __future__ import annotations
 
 from formula_mass.elements import lookup
 from formula_mass.errors import ParseError, UnbalancedBracketError
+from formula_mass.isotopes import ISOTOPE_SYMBOLS, isotope_mass, label
 from formula_mass.tokeniser import Token, TokenKind, tokenise
 
-# Element symbol to atom count, in order of first appearance in the formula.
+# Atom count by key, in order of first appearance in the formula. A key is an
+# element symbol for atoms of natural isotopic composition, or a label such as
+# "[13C]" for atoms of one isotope, so the two are counted separately.
 Composition = dict[str, int]
 
 MATCHING_BRACKET = {"(": ")", "[": "]"}
 
 
 def parse(formula: str) -> Composition:
-    """Return the atom count of each element in the formula.
+    """Return the atom count of each element, and of each labelled isotope, in the formula.
 
     Raises:
         FormulaError: for any invalid input, as one of its subclasses.
@@ -93,14 +102,36 @@ class _Parser:
 
     def item(self) -> Composition:
         token = self.take()
-        if token.kind is TokenKind.ELEMENT:
+        if token.kind is TokenKind.ELEMENT and token.text in ISOTOPE_SYMBOLS:
+            composition = {label(*ISOTOPE_SYMBOLS[token.text]): 1}
+        elif token.kind is TokenKind.ELEMENT:
             composition = {lookup(token.text).symbol: 1}
+        elif (number := self.peek()) is not None and number.kind is TokenKind.NUMBER:
+            composition = {self.label(): 1}
+            self.close(token)
         else:
             composition = self.items()
             self.close(token)
         if (count := self.peek()) is not None and count.kind is TokenKind.NUMBER:
             composition = _scale(composition, int(self.take().text))
         return composition
+
+    def label(self) -> str:
+        """Consume the NUMBER and ELEMENT inside a label and return its composition key.
+
+        The caller has already taken the OPEN and closes the label itself, so a
+        count inside the brackets, as in [13C6], is reported by close().
+        """
+        mass_number = int(self.take().text)
+        token = self.peek()
+        if token is None or token.kind is not TokenKind.ELEMENT:
+            found = "end of formula" if token is None else repr(token.text)
+            raise ParseError(f"expected an element but found {found}", self.position())
+        symbol = lookup(self.take().text).symbol
+        # Checked here, as element symbols are, so an impossible nuclide is a
+        # parse error rather than a failure later in the calculation.
+        isotope_mass(symbol, mass_number)
+        return label(symbol, mass_number)
 
     def close(self, opening: Token) -> None:
         """Consume the CLOSE that matches an OPEN, or explain why there is none."""

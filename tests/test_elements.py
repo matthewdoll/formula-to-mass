@@ -1,6 +1,8 @@
 import pytest
 
 from formula_mass.elements import ELEMENTS, UnknownElementError, WeightKind, lookup
+from formula_mass.errors import UnknownIsotopeError
+from formula_mass.isotopes import isotope_mass, label, split_label
 
 
 def test_table_covers_all_118_elements_once() -> None:
@@ -73,3 +75,43 @@ def test_unknown_symbol_raises(symbol: str) -> None:
     with pytest.raises(UnknownElementError) as excinfo:
         lookup(symbol)
     assert symbol in str(excinfo.value)
+
+
+def test_isotope_table_agrees_with_every_reference_isotope() -> None:
+    # Both tables are generated from the same AME2026 file. If they drift apart,
+    # [12C] and C would give different monoisotopic masses.
+    for element in ELEMENTS.values():
+        isotope = element.reference_isotope
+        assert isotope_mass(element.symbol, isotope.mass_number) == isotope.mass
+
+
+def test_isotope_table_covers_more_than_reference_isotopes() -> None:
+    # Not only the reference isotopes: radioactive 3H, minor stable 13C, and
+    # 294Og, a mass AME2026 extrapolates rather than measures.
+    assert isotope_mass("H", 3) == pytest.approx(3.01605, abs=1e-5)
+    assert isotope_mass("C", 13) == pytest.approx(13.00335, abs=1e-5)
+    assert isotope_mass("Og", 294) == pytest.approx(294.2, abs=0.1)
+
+
+@pytest.mark.parametrize(
+    ("symbol", "mass_number", "key"),
+    [("C", 13, "[13C]"), ("H", 2, "[2H]"), ("Og", 294, "[294Og]")],
+)
+def test_label_round_trips(symbol: str, mass_number: int, key: str) -> None:
+    assert label(symbol, mass_number) == key
+    assert split_label(key) == (symbol, mass_number)
+
+
+@pytest.mark.parametrize("key", ["C", "Og", "(13C)", "[C]"])
+def test_split_label_rejects_anything_but_the_canonical_form(key: str) -> None:
+    assert split_label(key) is None
+
+
+def test_missing_isotope_names_the_element_and_mass_number() -> None:
+    with pytest.raises(UnknownIsotopeError, match="carbon has no isotope with mass number 300"):
+        isotope_mass("C", 300)
+
+
+def test_isotope_of_unknown_element_is_an_unknown_element() -> None:
+    with pytest.raises(UnknownElementError, match="'Xx'"):
+        isotope_mass("Xx", 13)
