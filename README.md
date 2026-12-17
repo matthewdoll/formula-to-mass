@@ -220,3 +220,7 @@ they are marked in the data.
   `Ph`, `Me` and `Et` are rejected as unknown symbols, but `Ac`, `Ts` and `Cn`
   are valid symbols for actinium, tennessine and copernicium, so acetyl, tosyl
   and cyano groups written that way are parsed as elements without complaint.
+
+## Licence
+
+[MIT](https://github.com/matthewdoll/formula-to-mass/blob/main/LICENSE)
