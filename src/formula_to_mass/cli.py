@@ -7,9 +7,9 @@ import sys
 import textwrap
 from collections.abc import Sequence
 
-from formula_mass.calculations import MassResult, calculate
-from formula_mass.errors import FormulaError
-from formula_mass.parser import parse
+from formula_to_mass.calculations import MassResult, calculate
+from formula_to_mass.errors import FormulaError
+from formula_to_mass.parser import parse
 
 # Widths chosen so the values clear the longest label and each other.
 LABEL_WIDTH = 27
@@ -59,7 +59,7 @@ def format_result(formula: str, result: MassResult) -> str:
 def main(argv: Sequence[str] | None = None) -> int:
     """Print the masses of each formula given. Returns the process exit status."""
     parser = argparse.ArgumentParser(
-        prog="formula-mass",
+        prog="formula-to-mass",
         description="Calculate molecular masses and percentage composition from a chemical formula.",
     )
     parser.add_argument("formula", nargs="+", help="a chemical formula, for example CuSO4.5H2O")
@@ -72,7 +72,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         try:
             print(format_result(formula, calculate(parse(formula))))
         except FormulaError as error:
-            print(f"formula-mass: {formula}: {error}", file=sys.stderr)
+            print(f"formula-to-mass: {formula}: {error}", file=sys.stderr)
             status = 1
     return status
 

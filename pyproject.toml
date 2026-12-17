@@ -1,16 +1,29 @@
 [project]
-name = "formula-mass"
+name = "formula-to-mass"
 version = "0.1.0"
 description = "Molecular mass and percentage composition from a chemical formula"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Matthew Doll", email = "236926566+matthewdoll@users.noreply.github.com" }
 ]
 requires-python = ">=3.12"
 dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://github.com/matthewdoll/formula-to-mass"
 
 [project.scripts]
-formula-mass = "formula_mass:main"
+formula-to-mass = "formula_to_mass:main"
 
 [build-system]
 requires = ["uv_build>=0.10.0,<0.11.0"]

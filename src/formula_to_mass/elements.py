@@ -59,7 +59,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 
-from formula_mass.errors import UnknownElementError
+from formula_to_mass.errors import UnknownElementError
 
 
 class WeightKind(Enum):

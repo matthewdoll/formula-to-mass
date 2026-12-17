@@ -1,15 +1,15 @@
 import pytest
 
-from formula_mass.calculations import (
+from formula_to_mass.calculations import (
     ElementShare,
     average_molecular_weight,
     calculate,
     monoisotopic_mass,
     percentage_composition,
 )
-from formula_mass.elements import lookup
-from formula_mass.isotopes import isotope_mass
-from formula_mass.parser import parse
+from formula_to_mass.elements import lookup
+from formula_to_mass.isotopes import isotope_mass
+from formula_to_mass.parser import parse
 
 # Hand calculations from the values in the elements module: H 1.008, C 12.011,
 # O 15.999, Na 22.98976928, Cl 35.45, S 32.06, Cu 63.546. Monoisotopic masses

@@ -1,0 +1,30 @@
+name: Publish
+
+# Uploads to PyPI when a GitHub release is published. PyPI is set up to trust
+# this workflow ("trusted publishing"), so there is no API token to store. It
+# identifies the workflow by repository, file name and environment: changing
+# any of those means updating the publisher on PyPI too.
+on:
+  release:
+    types: [published]
+
+jobs:
+  pypi:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.2.0
+        with:
+          python-version: "3.12"
+          enable-cache: false
+      # A version can be uploaded to PyPI only once, so stop if the tag and
+      # pyproject.toml disagree.
+      - run: test "$GITHUB_REF_NAME" = "v$(uv version --short)"
+      - run: uv sync --locked
+      - run: uv run pytest
+      - run: uv build
+      - run: uv publish --trusted-publishing always

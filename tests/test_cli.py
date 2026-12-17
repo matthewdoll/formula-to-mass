@@ -1,6 +1,6 @@
 import pytest
 
-from formula_mass.cli import main
+from formula_to_mass.cli import main
 
 
 def test_report_matches_the_documented_layout(capsys: pytest.CaptureFixture[str]) -> None:
@@ -76,7 +76,7 @@ def test_invalid_input_is_a_message_on_stderr(
     assert main([formula]) == 1
     captured = capsys.readouterr()
     assert captured.out == ""
-    assert captured.err == f"formula-mass: {formula}: {message}\n"
+    assert captured.err == f"formula-to-mass: {formula}: {message}\n"
 
 
 def test_several_formulae_are_separated_by_a_blank_line(capsys: pytest.CaptureFixture[str]) -> None:
@@ -97,4 +97,4 @@ def test_missing_argument_exits_with_usage(capsys: pytest.CaptureFixture[str]) -
     with pytest.raises(SystemExit) as excinfo:
         main([])
     assert excinfo.value.code == 2
-    assert "usage: formula-mass" in capsys.readouterr().err
+    assert "usage: formula-to-mass" in capsys.readouterr().err

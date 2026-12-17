@@ -1,7 +1,7 @@
 import pytest
 
-from formula_mass.errors import EmptyFormulaError, InvalidCharacterError
-from formula_mass.tokeniser import Token, TokenKind, tokenise
+from formula_to_mass.errors import EmptyFormulaError, InvalidCharacterError
+from formula_to_mass.tokeniser import Token, TokenKind, tokenise
 
 
 def kinds_and_texts(formula: str) -> list[tuple[TokenKind, str]]:

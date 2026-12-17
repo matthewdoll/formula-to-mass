@@ -2,7 +2,7 @@
 
 The library interface is parse() and calculate():
 
-    >>> from formula_mass import calculate, parse
+    >>> from formula_to_mass import calculate, parse
     >>> result = calculate(parse("H2O"))
     >>> round(result.monoisotopic_mass, 4)
     18.0106
@@ -10,10 +10,10 @@ The library interface is parse() and calculate():
 parse() raises a subclass of FormulaError for any invalid formula.
 """
 
-from formula_mass.calculations import ElementShare, MassResult, calculate
-from formula_mass.cli import main
-from formula_mass.errors import FormulaError
-from formula_mass.parser import Composition, parse
+from formula_to_mass.calculations import ElementShare, MassResult, calculate
+from formula_to_mass.cli import main
+from formula_to_mass.errors import FormulaError
+from formula_to_mass.parser import Composition, parse
 
 __all__ = [
     "Composition",

@@ -8,9 +8,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from formula_mass.elements import WeightKind, lookup
-from formula_mass.isotopes import isotope_mass, split_label
-from formula_mass.parser import Composition
+from formula_to_mass.elements import WeightKind, lookup
+from formula_to_mass.isotopes import isotope_mass, split_label
+from formula_to_mass.parser import Composition
 
 
 @dataclass(frozen=True)
