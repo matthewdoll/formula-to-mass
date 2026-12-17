@@ -20,8 +20,16 @@ every rejection can name the character responsible.
 
 ## Install and usage
 
-Requires Python 3.12 and [uv](https://docs.astral.sh/uv/). There are no
-runtime dependencies.
+Requires Python 3.12 or later. There are no runtime dependencies. Install with
+`pip`, which adds a `formula-to-mass` command:
+
+```
+pip install formula-to-mass
+formula-to-mass H2O
+```
+
+Or run it from a clone with [uv](https://docs.astral.sh/uv/), as the examples
+below do:
 
 ```
 git clone https://github.com/matthewdoll/formula-to-mass
@@ -132,10 +140,11 @@ Run the tests with `uv run pytest`.
 ## Use as a library
 
 The package can be installed into another project and called from Python, with
-no server or API in between. From another uv project:
+no server or API in between. Use the `pip install` command above or, from
+another uv project:
 
 ```
-uv add git+https://github.com/matthewdoll/formula-to-mass
+uv add formula-to-mass
 ```
 
 or, while working on both projects side by side, from a local checkout:

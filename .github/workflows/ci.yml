@@ -6,15 +6,37 @@ on:
 
 jobs:
   test:
+    name: Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
+    strategy:
+      # Let every version finish, so one failure does not hide another.
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13", "3.14", "3.15"]
     steps:
       - uses: actions/checkout@v7
       # Pinned to an exact version: setup-uv publishes no floating v10 tag.
       - uses: astral-sh/setup-uv@v10.2.0
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
           enable-cache: true
       # Fails if uv.lock does not match pyproject.toml, so a fresh clone
       # resolves to the versions the tests ran against.
       - run: uv sync --locked
       - run: uv run pytest
+
+  # Installs the way a user would, without uv, and tests the installed copy.
+  # This catches faults in the package itself, such as a missing module or a
+  # broken command, that testing from a checkout cannot.
+  install:
+    name: pip install
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install .
+      - run: formula-to-mass H2O
+      - run: python -m pip install --group dev
+      - run: pytest
