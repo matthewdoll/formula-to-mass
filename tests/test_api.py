@@ -2,13 +2,13 @@
 
 import pytest
 
-import formula_mass
-from formula_mass import FormulaError, calculate, parse
+import formula_to_mass
+from formula_to_mass import FormulaError, calculate, parse
 
 
 def test_top_level_names_are_exported():
-    for name in formula_mass.__all__:
-        assert hasattr(formula_mass, name), name
+    for name in formula_to_mass.__all__:
+        assert hasattr(formula_to_mass, name), name
 
 
 def test_parse_and_calculate_from_the_package_root():

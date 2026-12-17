@@ -1,8 +1,8 @@
 import pytest
 
-from formula_mass.elements import ELEMENTS, UnknownElementError, WeightKind, lookup
-from formula_mass.errors import UnknownIsotopeError
-from formula_mass.isotopes import isotope_mass, label, split_label
+from formula_to_mass.elements import ELEMENTS, UnknownElementError, WeightKind, lookup
+from formula_to_mass.errors import UnknownIsotopeError
+from formula_to_mass.isotopes import isotope_mass, label, split_label
 
 
 def test_table_covers_all_118_elements_once() -> None:

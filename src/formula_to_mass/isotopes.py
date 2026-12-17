@@ -28,8 +28,8 @@ from __future__ import annotations
 
 import re
 
-from formula_mass.elements import lookup
-from formula_mass.errors import UnknownIsotopeError
+from formula_to_mass.elements import lookup
+from formula_to_mass.errors import UnknownIsotopeError
 
 # Symbols that name an isotope rather than an element, as (element, mass number).
 ISOTOPE_SYMBOLS: dict[str, tuple[str, int]] = {"D": ("H", 2), "T": ("H", 3)}

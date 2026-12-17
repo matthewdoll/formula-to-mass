@@ -1,4 +1,4 @@
-"""Regenerate the generated tables in src/formula_mass from their sources.
+"""Regenerate the generated tables in src/formula_to_mass from their sources.
 
 Usage: uv run python scripts/generate_elements.py
 
@@ -17,7 +17,7 @@ import urllib.request
 from datetime import date
 from pathlib import Path
 
-PACKAGE = Path(__file__).resolve().parents[1] / "src" / "formula_mass"
+PACKAGE = Path(__file__).resolve().parents[1] / "src" / "formula_to_mass"
 ELEMENTS_MODULE = PACKAGE / "elements.py"
 ISOTOPES_MODULE = PACKAGE / "isotopes.py"
 
@@ -39,7 +39,7 @@ Value = tuple[str, float | None, float | None]
 
 
 def fetch(url: str) -> str:
-    request = urllib.request.Request(url, headers={"User-Agent": "formula-mass"})
+    request = urllib.request.Request(url, headers={"User-Agent": "formula-to-mass"})
     with urllib.request.urlopen(request, timeout=60) as response:
         return response.read().decode("utf-8", errors="replace")
 

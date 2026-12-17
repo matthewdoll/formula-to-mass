@@ -1,5 +1,5 @@
 [project]
-name = "formula-mass"
+name = "formula-to-mass"
 version = "0.1.0"
 description = "Molecular mass and percentage composition from a chemical formula"
 readme = "README.md"
@@ -10,7 +10,7 @@ requires-python = ">=3.12"
 dependencies = []
 
 [project.scripts]
-formula-mass = "formula_mass:main"
+formula-to-mass = "formula_to_mass:main"
 
 [build-system]
 requires = ["uv_build>=0.10.0,<0.11.0"]

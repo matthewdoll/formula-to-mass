@@ -1,6 +1,6 @@
 import pytest
 
-from formula_mass.errors import (
+from formula_to_mass.errors import (
     EmptyFormulaError,
     FormulaError,
     InvalidCharacterError,
@@ -9,7 +9,7 @@ from formula_mass.errors import (
     UnknownElementError,
     UnknownIsotopeError,
 )
-from formula_mass.parser import parse
+from formula_to_mass.parser import parse
 
 
 @pytest.mark.parametrize(

@@ -21,10 +21,10 @@ method consumed the OPEN.
 
 from __future__ import annotations
 
-from formula_mass.elements import lookup
-from formula_mass.errors import ParseError, UnbalancedBracketError
-from formula_mass.isotopes import ISOTOPE_SYMBOLS, isotope_mass, label
-from formula_mass.tokeniser import Token, TokenKind, tokenise
+from formula_to_mass.elements import lookup
+from formula_to_mass.errors import ParseError, UnbalancedBracketError
+from formula_to_mass.isotopes import ISOTOPE_SYMBOLS, isotope_mass, label
+from formula_to_mass.tokeniser import Token, TokenKind, tokenise
 
 # Atom count by key, in order of first appearance in the formula. A key is an
 # element symbol for atoms of natural isotopic composition, or a label such as

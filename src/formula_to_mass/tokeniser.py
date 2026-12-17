@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 
-from formula_mass.errors import EmptyFormulaError, InvalidCharacterError
+from formula_to_mass.errors import EmptyFormulaError, InvalidCharacterError
 
 OPEN_BRACKETS = "(["
 CLOSE_BRACKETS = ")]"
